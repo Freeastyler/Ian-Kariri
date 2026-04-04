@@ -143,6 +143,103 @@ const SectionHeading = ({ title, subtitle }: { title: string; subtitle?: string 
 
 export default function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('');
+  const [hasKey, setHasKey] = useState(false);
+
+  useEffect(() => {
+    const checkKey = async () => {
+      if ((window as any).aistudio?.hasSelectedApiKey) {
+        const selected = await (window as any).aistudio.hasSelectedApiKey();
+        setHasKey(selected);
+      }
+    };
+    checkKey();
+  }, []);
+
+  const handleSelectKey = async () => {
+    if ((window as any).aistudio?.openSelectKey) {
+      await (window as any).aistudio.openSelectKey();
+      setHasKey(true);
+    }
+  };
+
+  const animatePortrait = async () => {
+    if (!hasKey) {
+      handleSelectKey();
+      return;
+    }
+
+    setIsGenerating(true);
+    const messages = [
+      "Analyzing your unique features...",
+      "Infusing life into the portrait...",
+      "Rendering your digital twin...",
+      "Applying fintech-grade animations...",
+      "Finalizing your living portrait..."
+    ];
+    
+    let msgIndex = 0;
+    const msgInterval = setInterval(() => {
+      setLoadingMessage(messages[msgIndex]);
+      msgIndex = (msgIndex + 1) % messages.length;
+    }, 3000);
+
+    try {
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({ apiKey: (process.env as any).API_KEY });
+      
+      // Fetch the original image as base64
+      const imgResponse = await fetch("https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png");
+      const blob = await imgResponse.blob();
+      const base64Data = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve((reader.result as string).split(',')[1]);
+        reader.readAsDataURL(blob);
+      });
+
+      let operation = await ai.models.generateVideos({
+        model: 'veo-3.1-lite-generate-preview',
+        prompt: 'A professional, subtle animation of a bald-headed man in a white shirt and dark vest. He is looking slightly to the side and then back at the camera with a confident, innovative smile. Subtle head movement and blinking. High quality, cinematic lighting, maintaining the exact appearance of the man in the image.',
+        image: {
+          imageBytes: base64Data,
+          mimeType: 'image/png',
+        },
+        config: {
+          numberOfVideos: 1,
+          resolution: '1080p',
+          aspectRatio: '9:16'
+        }
+      });
+
+      while (!operation.done) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        operation = await ai.operations.getVideosOperation({ operation: operation });
+      }
+
+      const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
+      if (downloadLink) {
+        const videoResponse = await fetch(downloadLink, {
+          method: 'GET',
+          headers: {
+            'x-goog-api-key': (process.env as any).API_KEY,
+          },
+        });
+        const videoBlob = await videoResponse.blob();
+        setVideoUrl(URL.createObjectURL(videoBlob));
+      }
+    } catch (error) {
+      console.error("Video generation failed:", error);
+      // If requested entity not found, reset key
+      if (error instanceof Error && error.message.includes("Requested entity was not found")) {
+        setHasKey(false);
+      }
+    } finally {
+      clearInterval(msgInterval);
+      setIsGenerating(false);
+    }
+  };
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -252,17 +349,48 @@ export default function App() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-[3/4] rounded-3xl overflow-hidden glass p-2">
-                {/* REPLACE THE URL BELOW WITH YOUR ACTUAL IMAGE URL OR LOCAL PATH */}
-                <img 
-                  src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800&h=1200" 
-                  alt="Ian Kariri - Finance-Tech Innovator" 
-                  className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="aspect-[3/4] rounded-3xl overflow-hidden glass p-2 relative">
+                {isGenerating ? (
+                  <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/80 rounded-2xl p-6 text-center">
+                    <div className="w-16 h-16 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mb-6" />
+                    <p className="text-brand-primary font-display font-bold text-lg mb-2">Generating Magic...</p>
+                    <p className="text-white/60 text-sm animate-pulse">{loadingMessage}</p>
+                  </div>
+                ) : videoUrl ? (
+                  <video 
+                    src={videoUrl} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline
+                    className="w-full h-full object-cover rounded-2xl"
+                  />
+                ) : (
+                  <img 
+                    src="https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png" 
+                    alt="Ian Kariri - Finance-Tech Innovator" 
+                    className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                    referrerPolicy="no-referrer"
+                  />
+                )}
               </div>
-              <div className="absolute -bottom-6 -right-6 glass p-6 rounded-2xl max-w-[220px] z-20">
-                <p className="text-sm font-medium italic text-brand-primary">"Innovation is the bridge between today's finance and tomorrow's prosperity."</p>
+              
+              <div className="absolute -bottom-6 -right-6 z-20 flex flex-col gap-3">
+                <div className="glass p-6 rounded-2xl max-w-[220px]">
+                  <p className="text-sm font-medium italic text-brand-primary">"Innovation is the bridge between today's finance and tomorrow's prosperity."</p>
+                </div>
+                
+                {!videoUrl && !isGenerating && (
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={animatePortrait}
+                    className="glass px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-widest text-brand-primary border border-brand-primary/30 flex items-center gap-2 hover:bg-brand-primary hover:text-black transition-all"
+                  >
+                    <Cpu size={16} />
+                    {hasKey ? 'Animate Portrait' : 'Unlock Living Portrait'}
+                  </motion.button>
+                )}
               </div>
             </motion.div>
           </div>
