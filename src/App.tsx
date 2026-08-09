@@ -1,153 +1,34 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
-  ArrowRight, 
-  Github, 
+  Briefcase, 
+  Code, 
+  Cpu, 
+  Database, 
+  FileText, 
+  Globe, 
+  GraduationCap, 
+  Layers, 
   Linkedin, 
   Mail, 
-  ExternalLink, 
-  Code, 
-  BarChart3, 
-  Cpu, 
-  Globe, 
-  ChevronDown,
+  Sparkles, 
+  Terminal, 
+  TrendingUp, 
+  CheckCircle2, 
+  ArrowRight,
   Menu,
   X,
-  Database,
-  Layout,
-  Smartphone,
-  CheckCircle2
+  Play,
+  Key
 } from 'lucide-react';
 
-// --- Components ---
-
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Vision', href: '#vision' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="text-2xl font-display font-bold tracking-tighter"
-        >
-          FIN<span className="text-brand-primary">TECH</span>.
-        </motion.div>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link, i) => (
-            <motion.a
-              key={link.name}
-              href={link.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors"
-            >
-              {link.name}
-            </motion.a>
-          ))}
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="btn-primary py-2 px-5 text-sm"
-          >
-            Let's Talk
-          </motion.a>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden text-white"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-white/10 overflow-hidden"
-          >
-            <div className="flex flex-col p-6 space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-medium text-white/70 hover:text-brand-primary"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
-  );
-};
-
-const SectionHeading = ({ title, subtitle }: { title: string; subtitle?: string }) => (
-  <div className="mb-12">
-    <motion.h2 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-3xl md:text-4xl font-display font-bold mb-4"
-    >
-      {title}
-    </motion.h2>
-    {subtitle && (
-      <motion.p 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1 }}
-        className="text-white/60 max-w-2xl"
-      >
-        {subtitle}
-      </motion.p>
-    )}
-    <motion.div 
-      initial={{ width: 0 }}
-      whileInView={{ width: '60px' }}
-      viewport={{ once: true }}
-      className="h-1 bg-brand-primary mt-4"
-    />
-  </div>
-);
-
 export default function App() {
-  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('');
   const [hasKey, setHasKey] = useState(false);
 
+  // Check Veo API Key status
   useEffect(() => {
     const checkKey = async () => {
       if ((window as any).aistudio?.hasSelectedApiKey) {
@@ -173,11 +54,11 @@ export default function App() {
 
     setIsGenerating(true);
     const messages = [
-      "Analyzing your unique features...",
-      "Infusing life into the portrait...",
-      "Rendering your digital twin...",
-      "Applying fintech-grade animations...",
-      "Finalizing your living portrait..."
+      "Analyzing facial features...",
+      "Generating portrait motion...",
+      "Rendering digital twin video...",
+      "Applying cinematic lighting...",
+      "Finalizing video stream..."
     ];
     
     let msgIndex = 0;
@@ -190,7 +71,6 @@ export default function App() {
       const { GoogleGenAI } = await import("@google/genai");
       const ai = new GoogleGenAI({ apiKey: (process.env as any).API_KEY });
       
-      // Fetch the original image as base64
       const imgResponse = await fetch("https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png");
       const blob = await imgResponse.blob();
       const base64Data = await new Promise<string>((resolve) => {
@@ -201,7 +81,7 @@ export default function App() {
 
       let operation = await ai.models.generateVideos({
         model: 'veo-3.1-lite-generate-preview',
-        prompt: 'A professional, subtle animation of a bald-headed man in a white shirt and dark vest. He is looking slightly to the side and then back at the camera with a confident, innovative smile. Subtle head movement and blinking. High quality, cinematic lighting, maintaining the exact appearance of the man in the image.',
+        prompt: 'A professional, subtle animation of a bald-headed man in a white dress shirt, dark tie, and dark vest. He turns slightly toward the camera with a confident, warm smile. Subtle head movement, natural blinking, high-quality cinematic office lighting.',
         image: {
           imageBytes: base64Data,
           mimeType: 'image/png',
@@ -231,7 +111,6 @@ export default function App() {
       }
     } catch (error) {
       console.error("Video generation failed:", error);
-      // If requested entity not found, reset key
       if (error instanceof Error && error.message.includes("Requested entity was not found")) {
         setHasKey(false);
       }
@@ -241,500 +120,374 @@ export default function App() {
     }
   };
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setFormStatus('sending');
-    
-    // Simulate API call
-    setTimeout(() => {
-      setFormStatus('sent');
-      const formData = new FormData(e.currentTarget);
-      const name = formData.get('name');
-      const subject = formData.get('subject');
-      const message = formData.get('message');
-      
-      // Construct mailto link as a fallback/functional part
-      const mailtoLink = `mailto:iankariri2@gmail.com?subject=${encodeURIComponent(subject as string)}&body=${encodeURIComponent(`Name: ${name}\n\n${message}`)}`;
-      window.location.href = mailtoLink;
-    }, 1500);
-  };
-
   return (
-    <div className="min-h-screen">
-      <Navbar />
+    <div className="min-h-screen bg-brand-dark text-white font-sans selection:bg-brand-primary/30">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10 px-6 py-4">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <a href="#" className="text-xl font-display font-bold tracking-tight text-white flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-brand-primary text-black flex items-center justify-center font-black text-sm">
+              IK
+            </span>
+            Ian Kariri
+          </a>
+
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+            <a href="#about" className="hover:text-brand-primary transition">About</a>
+            <a href="#leadership" className="hover:text-brand-primary transition">Executive Audit</a>
+            <a href="#skills" className="hover:text-brand-primary transition">Skills</a>
+            <a href="#projects" className="hover:text-brand-primary transition">Projects</a>
+            <a href="#vision" className="hover:text-brand-primary transition">Vision</a>
+            <a href="#contact" className="hover:text-brand-primary transition">Contact</a>
+            <a href="#contact" className="btn-primary text-xs py-2 px-4">Hire Ian</a>
+          </div>
+
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+            className="md:hidden text-gray-300 hover:text-white"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden pt-4 pb-2 px-2 flex flex-col gap-3 font-medium text-gray-300 border-t border-white/10 mt-4">
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">About</a>
+            <a href="#leadership" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">Executive Audit</a>
+            <a href="#skills" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">Skills</a>
+            <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">Projects</a>
+            <a href="#vision" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">Vision</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand-primary">Contact</a>
+          </div>
+        )}
+      </nav>
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Animated Background */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-1/4 -left-20 w-96 h-96 bg-brand-primary/20 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-secondary/20 rounded-full blur-[120px] animate-pulse delay-1000" />
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
-        </div>
+      <section className="pt-36 pb-20 px-6 relative overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-primary/10 rounded-full blur-3xl -z-10 pointer-events-none" />
+        <div className="max-w-5xl mx-auto text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-brand-primary/30 text-brand-primary text-xs font-mono">
+            <Sparkles size={14} />
+            <span>Finance-Tech Innovator & Software Developer</span>
+          </div>
+          
+          <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white leading-tight">
+            Building Intelligent <span className="text-gradient">Financial Systems</span> for Modern Enterprise
+          </h1>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-widest uppercase text-brand-primary mb-6">
-              Finance-Tech Innovator
-            </span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tighter mb-8 leading-[1.1]">
-              I build financial systems <br />
-              <span className="text-gradient">powered by technology</span>
-            </h1>
-            <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto mb-12 font-light">
-              Accounting | Finance | Technology | Innovation. <br className="hidden md:block" />
-              Bridging the gap between traditional finance and modern digital ecosystems.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="#projects" className="btn-primary group flex items-center gap-2">
-                View Projects <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a href="#contact" className="btn-secondary">
-                Contact Me
-              </a>
-            </div>
-          </motion.div>
-        </div>
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            Combining rigorous Accounting & Finance expertise from Maseno University and programming foundation from Codecademy with modern Information Technology to construct high-throughput financial software, credit models, and ERP solutions.
+          </p>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40"
-        >
-          <span className="text-[10px] uppercase tracking-widest">Scroll to explore</span>
-          <ChevronDown className="animate-bounce" size={20} />
-        </motion.div>
-      </section>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <a href="#projects" className="btn-primary flex items-center gap-2">
+              <span>View Projects</span>
+              <ArrowRight size={16} />
+            </a>
+            <a href="#contact" className="btn-secondary">
+              Get in Touch
+            </a>
+          </div>
 
-      {/* About Section */}
-      <section id="about" className="py-24 bg-brand-surface/50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <SectionHeading 
-                title="Ian Kariri: The Intersection of Finance & IT" 
-                subtitle="Based at Maseno University, Kenya, I am redefining how financial systems operate in the digital age."
-              />
-              <div className="space-y-6 text-white/70 leading-relaxed">
-                <p>
-                  As a student of Accounting and Finance with IT, I don't just see numbers; I see data points that tell a story. My mission is to leverage technology to solve complex financial problems, from auditing efficiency to alternative credit scoring.
-                </p>
-                <p>
-                  I am passionate about financial inclusion and believe that the future of the global economy lies in the seamless integration of robust accounting principles with cutting-edge technological solutions.
-                </p>
-                <div className="grid grid-cols-2 gap-4 pt-4">
-                  <div className="glass p-4 rounded-2xl">
-                    <h4 className="text-brand-primary font-bold text-2xl">3+</h4>
-                    <p className="text-xs text-white/50 uppercase tracking-wider">Years Learning</p>
-                  </div>
-                  <div className="glass p-4 rounded-2xl">
-                    <h4 className="text-brand-secondary font-bold text-2xl">5+</h4>
-                    <p className="text-xs text-white/50 uppercase tracking-wider">Projects Built</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="aspect-[3/4] rounded-3xl overflow-hidden glass p-2 relative">
-                {isGenerating ? (
-                  <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/80 rounded-2xl p-6 text-center">
-                    <div className="w-16 h-16 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mb-6" />
-                    <p className="text-brand-primary font-display font-bold text-lg mb-2">Generating Magic...</p>
-                    <p className="text-white/60 text-sm animate-pulse">{loadingMessage}</p>
-                  </div>
-                ) : videoUrl ? (
-                  <video 
-                    src={videoUrl} 
-                    autoPlay 
-                    loop 
-                    muted 
-                    playsInline
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
-                ) : (
-                  <img 
-                    src="https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png" 
-                    alt="Ian Kariri - Finance-Tech Innovator" 
-                    className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                )}
-              </div>
-              
-              <div className="absolute -bottom-6 -right-6 z-20 flex flex-col gap-3">
-                <div className="glass p-6 rounded-2xl max-w-[220px]">
-                  <p className="text-sm font-medium italic text-brand-primary">"Innovation is the bridge between today's finance and tomorrow's prosperity."</p>
-                </div>
-                
-                {!videoUrl && !isGenerating && (
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={animatePortrait}
-                    className="glass px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-widest text-brand-primary border border-brand-primary/30 flex items-center gap-2 hover:bg-brand-primary hover:text-black transition-all"
-                  >
-                    <Cpu size={16} />
-                    {hasKey ? 'Animate Portrait' : 'Unlock Living Portrait'}
-                  </motion.button>
-                )}
-              </div>
-            </motion.div>
+          <div className="pt-8 flex flex-wrap justify-center gap-6 text-xs text-gray-400 font-mono">
+            <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-brand-primary" /> Accounting & Finance Degree</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-brand-primary" /> CPA Candidate</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-brand-primary" /> IT & Software Architecture</span>
           </div>
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading 
-            title="Core Competencies" 
-            subtitle="A unique blend of financial expertise and technical proficiency."
-          />
-          
+      {/* Executive Leadership Showcase Section */}
+      <section id="leadership" className="py-16 px-6 border-t border-white/10 bg-brand-surface/60">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="text-center space-y-2">
+            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Executive & Boardroom Presence</span>
+            <h2 className="text-3xl font-display font-bold text-white">Ian Kariri in Action</h2>
+            <p className="text-gray-400 text-sm max-w-xl mx-auto">
+              Directing financial committee deliberations on Financial Reporting, Internal Controls, Risk Management, and Regulatory Compliance.
+            </p>
+          </div>
+
+          <div className="glass rounded-2xl overflow-hidden border border-white/10 grid lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 relative group">
+              <img 
+                src="https://storage.googleapis.com/static.aistudio.google.com/content/file-1.png" 
+                alt="Ian Kariri in Audit Committee Meeting" 
+                className="w-full h-full object-cover max-h-[420px]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                <span className="text-xs font-mono text-emerald-400 bg-black/60 px-3 py-1 rounded-full border border-emerald-500/30">
+                  Audit Committee Meeting • Financial Governance
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 p-8 space-y-4">
+              <h3 className="text-2xl font-display font-bold text-white">Governance & Financial Leadership</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Ian Kariri leads financial audit presentations and board deliberations, bringing strategic clarity to complex audit trails, internal control frameworks, and enterprise risk mitigations.
+              </p>
+
+              <div className="space-y-2 font-mono text-xs text-gray-300 pt-2 border-t border-white/10">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
+                  <span>Financial Reporting & Statement Quality</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
+                  <span>Internal Controls & IT Audit Standards</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
+                  <span>Enterprise Risk Management (ERM)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
+                  <span>Regulatory Compliance & Ethics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section with Living Portrait */}
+      <section id="about" className="py-20 px-6 border-t border-white/10 bg-brand-surface/40">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+          <div className="md:col-span-5 relative group">
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-brand-surface shadow-2xl aspect-[3/4]">
+              {videoUrl ? (
+                <video 
+                  src={videoUrl} 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline 
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <img 
+                  src="https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png" 
+                  alt="Ian Kariri Portrait" 
+                  className="w-full h-full object-cover"
+                />
+              )}
+
+              {/* AI Living Portrait Controls */}
+              <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-3 rounded-xl border border-white/10 text-center space-y-2">
+                {isGenerating ? (
+                  <div className="space-y-1">
+                    <div className="w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin mx-auto" />
+                    <p className="text-xs text-brand-primary font-mono">{loadingMessage}</p>
+                  </div>
+                ) : (
+                  <button 
+                    onClick={animatePortrait}
+                    className="w-full py-2 px-3 bg-brand-primary text-black font-semibold rounded-lg text-xs flex items-center justify-center gap-1.5 hover:bg-emerald-400 transition"
+                  >
+                    {hasKey ? <Play size={14} /> : <Key size={14} />}
+                    <span>{hasKey ? (videoUrl ? "Re-generate Living Portrait" : "Animate Portrait with Veo") : "Unlock Living Portrait"}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-7 space-y-6">
+            <div className="space-y-2">
+              <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">About Ian Kariri</span>
+              <h2 className="text-3xl font-display font-bold text-white">
+                The Intersection of Financial Rigor and Modern Code
+              </h2>
+            </div>
+
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              I am a Finance and Information Technology professional trained at Maseno University and Codecademy. My work bridges the gap between traditional accounting standards (IFRS, GAAP, Auditing) and cutting-edge software architecture.
+            </p>
+
+            <p className="text-gray-400 leading-relaxed text-sm">
+              Whether optimizing General Ledger API streams for Oracle Financials Cloud, constructing alternative credit scoring models for unbanked borrowers, or engineering automated reconciliation engines, I focus on system reliability, auditability, and business outcome.
+            </p>
+
+            <div className="grid sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 font-mono text-xs">
+              <div className="p-3 bg-white/5 rounded-xl border border-white/5">
+                <span className="text-gray-400 block text-[10px]">UNIVERSITY DEGREE</span>
+                <span className="text-white font-bold block mt-1">B.Sc. Accounting & Finance with IT</span>
+                <span className="text-brand-primary block text-[11px] mt-0.5">Maseno University</span>
+              </div>
+              <div className="p-3 bg-white/5 rounded-xl border border-white/5">
+                <span className="text-gray-400 block text-[10px]">SOFTWARE DEVELOPMENT</span>
+                <span className="text-white font-bold block mt-1">Software Development</span>
+                <span className="text-emerald-400 block text-[11px] mt-0.5">Codecademy</span>
+              </div>
+              <div className="p-3 bg-white/5 rounded-xl border border-white/5">
+                <span className="text-gray-400 block text-[10px]">CERTIFICATION</span>
+                <span className="text-white font-bold block mt-1">Certified Public Accountant (CPA)</span>
+                <span className="text-brand-secondary block text-[11px] mt-0.5">kasneb Qualification Track</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Matrix */}
+      <section id="skills" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center space-y-3">
+            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Capabilities</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">Technical & Financial Expertise</h2>
+          </div>
+
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Finance Skills */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass p-8 rounded-3xl hover:border-brand-primary/50 transition-colors group"
-            >
-              <div className="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary mb-6 group-hover:scale-110 transition-transform">
-                <BarChart3 size={24} />
+            {/* Financial Accounting */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <div className="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
+                <TrendingUp size={24} />
               </div>
-              <h3 className="text-xl font-display font-bold mb-6">Finance & Accounting</h3>
-              <ul className="space-y-4">
-                {[
-                  'Financial Analysis & Reporting',
-                  'CPA (In Progress)',
-                  'Auditing & Assurance',
-                  'Taxation & Compliance',
-                  'Management Accounting'
-                ].map((skill) => (
-                  <li key={skill} className="flex items-center gap-3 text-white/70 text-sm">
-                    <CheckCircle2 size={16} className="text-brand-primary" />
-                    {skill}
-                  </li>
-                ))}
+              <h3 className="text-xl font-bold text-white">Finance & Accounting</h3>
+              <ul className="space-y-2 text-sm text-gray-300 font-mono">
+                <li className="flex items-center gap-2"><span>•</span> Financial Reporting & Analysis</li>
+                <li className="flex items-center gap-2"><span>•</span> Management Accounting & Costing</li>
+                <li className="flex items-center gap-2"><span>•</span> Auditing & ISA Compliance</li>
+                <li className="flex items-center gap-2"><span>•</span> Taxation & KRA eTIMS</li>
               </ul>
-            </motion.div>
+            </div>
 
-            {/* Tech Skills */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="glass p-8 rounded-3xl hover:border-brand-secondary/50 transition-colors group"
-            >
-              <div className="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center text-brand-secondary mb-6 group-hover:scale-110 transition-transform">
-                <Code size={24} />
+            {/* Software Engineering */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <div className="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center text-brand-secondary">
+                <Terminal size={24} />
               </div>
-              <h3 className="text-xl font-display font-bold mb-6">Technology</h3>
-              <ul className="space-y-4">
-                {[
-                  'HTML5 & CSS3 (Tailwind)',
-                  'UI/UX Design Principles',
-                  'JavaScript Fundamentals',
-                  'Web Development',
-                  'System Analysis'
-                ].map((skill) => (
-                  <li key={skill} className="flex items-center gap-3 text-white/70 text-sm">
-                    <CheckCircle2 size={16} className="text-brand-secondary" />
-                    {skill}
-                  </li>
-                ))}
+              <h3 className="text-xl font-bold text-white">Software & IT</h3>
+              <ul className="space-y-2 text-sm text-gray-300 font-mono">
+                <li className="flex items-center gap-2"><span>•</span> Oracle Financials Cloud ERP</li>
+                <li className="flex items-center gap-2"><span>•</span> SQL & Relational Databases</li>
+                <li className="flex items-center gap-2"><span>•</span> Python for Financial Analytics</li>
+                <li className="flex items-center gap-2"><span>•</span> M-Pesa Daraja Payment APIs</li>
               </ul>
-            </motion.div>
+            </div>
 
-            {/* Tools Skills */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="glass p-8 rounded-3xl hover:border-white/40 transition-colors group"
-            >
-              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
+            {/* Tools & Analytics */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <div className="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400">
                 <Cpu size={24} />
               </div>
-              <h3 className="text-xl font-display font-bold mb-6">Tools & Emerging Tech</h3>
-              <ul className="space-y-4">
-                {[
-                  'Advanced Microsoft Excel',
-                  'Power BI & Data Viz',
-                  'Python for Finance',
-                  'Oracle Financials',
-                  'IoT & Blockchain Basics'
-                ].map((skill) => (
-                  <li key={skill} className="flex items-center gap-3 text-white/70 text-sm">
-                    <CheckCircle2 size={16} className="text-white/40" />
-                    {skill}
-                  </li>
-                ))}
+              <h3 className="text-xl font-bold text-white">Modeling & Tools</h3>
+              <ul className="space-y-2 text-sm text-gray-300 font-mono">
+                <li className="flex items-center gap-2"><span>•</span> Advanced Excel (VBA / Power Pivot)</li>
+                <li className="flex items-center gap-2"><span>•</span> Power BI Dashboard Design</li>
+                <li className="flex items-center gap-2"><span>•</span> Git Version Control</li>
+                <li className="flex items-center gap-2"><span>•</span> Web Application Interfaces</li>
               </ul>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="py-24 bg-brand-surface/50">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading 
-            title="Featured Projects" 
-            subtitle="A showcase of my work at the intersection of finance and technology."
-          />
+      {/* Featured Projects */}
+      <section id="projects" className="py-20 px-6 border-t border-white/10 bg-brand-surface/30">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center space-y-3">
+            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Portfolio</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">Key Systems & Projects</h2>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                title: 'Oracle Financials: UX Transformation',
-                category: 'Enterprise Solution',
-                problem: 'Legacy ERP systems often suffer from complex, non-responsive interfaces that hinder executive decision-making.',
-                solution: 'A modern, responsive dashboard layer for Oracle Financials Cloud, featuring real-time KPI tracking and automated reporting visualizations.',
-                tech: ['React', 'Oracle Cloud API', 'Tailwind CSS'],
-                image: 'https://picsum.photos/seed/oracle/800/500'
-              },
-              {
-                title: 'CrediPulse: Alternative Scoring',
-                category: 'Fintech Innovation',
-                problem: 'Traditional credit scoring models exclude millions of unbanked individuals in emerging markets.',
-                solution: 'An AI-driven credit scoring engine that analyzes alternative data points like utility payments and mobile money usage to predict creditworthiness.',
-                tech: ['Python', 'Data Science', 'Financial Logic'],
-                image: 'https://picsum.photos/seed/fintech/800/500'
-              },
-              {
-                title: 'AuditFlow: Automated Reconciliation',
-                category: 'Internal Tool',
-                problem: 'Manual bank reconciliation is the primary bottleneck in monthly financial closing cycles.',
-                solution: 'A high-performance reconciliation engine that automates the matching of bank statements with internal ledgers using fuzzy logic.',
-                tech: ['Python', 'Pandas', 'Excel Automation'],
-                image: 'https://picsum.photos/seed/audit/800/500'
-              },
-              {
-                title: 'Maseno Student Finance Hub',
-                category: 'Community Project',
-                problem: 'Students lack a centralized, transparent platform to manage their academic financial obligations.',
-                solution: 'A comprehensive portal for Maseno University students to track fees, bursaries, and financial aid in a secure, intuitive environment.',
-                tech: ['Web Dev', 'Database Design', 'UI/UX'],
-                image: 'https://picsum.photos/seed/maseno/800/500'
-              }
-            ].map((project, i) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group glass rounded-3xl overflow-hidden flex flex-col"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark to-transparent opacity-60" />
-                  <div className="absolute bottom-6 left-6">
-                    <span className="text-xs font-bold uppercase tracking-widest text-brand-primary mb-2 block">{project.category}</span>
-                    <h3 className="text-2xl font-display font-bold">{project.title}</h3>
-                  </div>
-                </div>
-                <div className="p-8 flex-grow flex flex-col">
-                  <div className="mb-6 space-y-4">
-                    <div>
-                      <h4 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-1">The Problem</h4>
-                      <p className="text-sm text-white/70">{project.problem}</p>
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-1">The Solution</h4>
-                      <p className="text-sm text-white/70">{project.solution}</p>
-                    </div>
-                  </div>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                    {project.tech.map(t => (
-                      <span key={t} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-medium text-white/60">{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            {/* Project 1 */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <span className="text-xs font-mono text-brand-primary bg-brand-primary/10 px-2.5 py-1 rounded">ERP API</span>
+              <h3 className="text-xl font-bold text-white">Oracle Financials: ERP Query Transformer</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Modern responsive query layer built over Oracle Financials Cloud REST APIs. Converts heavy General Ledger queries into real-time streaming feeds for executive dashboards.
+              </p>
+            </div>
+
+            {/* Project 2 */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <span className="text-xs font-mono text-brand-secondary bg-brand-secondary/10 px-2.5 py-1 rounded">FINTECH / RISK</span>
+              <h3 className="text-xl font-bold text-white">CrediPulse: Alternative Credit Scoring Engine</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Alternative credit scoring algorithm using M-Pesa mobile statement frequency and utility payment records to evaluate unbanked borrowers in emerging markets.
+              </p>
+            </div>
+
+            {/* Project 3 */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <span className="text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded">AUDIT / REGTECH</span>
+              <h3 className="text-xl font-bold text-white">AuditFlow: Bank Reconciliation Engine</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Automated reconciliation algorithm matching external bank feeds with general ledger transaction records, highlighting discrepancies and potential fraud instantly.
+              </p>
+            </div>
+
+            {/* Project 4 */}
+            <div className="glass p-6 rounded-2xl border border-white/10 space-y-4">
+              <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">SYSTEM IT</span>
+              <h3 className="text-xl font-bold text-white">Maseno University Student Finance Hub</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Comprehensive student financial management portal enabling students to track academic fees, calculate bursary eligibility, and verify disbursement receipts securely.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Vision Section */}
-      <section id="vision" className="py-32 relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-brand-primary/5 blur-[150px] rounded-full" />
-        <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-          >
-            <Globe className="mx-auto text-brand-primary mb-8 animate-pulse" size={48} />
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-8 leading-tight">
-              "The future of finance isn't just digital—it's <span className="text-gradient">inclusive, automated, and intelligent.</span>"
-            </h2>
-            <p className="text-xl text-white/60 font-light leading-relaxed mb-12">
-              I believe in a world where financial systems are no longer barriers, but bridges. By integrating IT into core financial frameworks, we can create systems that are not only more efficient but also more accessible to everyone, everywhere.
-            </p>
-            <div className="flex justify-center gap-12">
-              <div className="text-center">
-                <p className="text-brand-primary font-bold text-3xl mb-1">100%</p>
-                <p className="text-[10px] uppercase tracking-widest text-white/40">Digital Focus</p>
-              </div>
-              <div className="text-center">
-                <p className="text-brand-secondary font-bold text-3xl mb-1">Global</p>
-                <p className="text-[10px] uppercase tracking-widest text-white/40">Perspective</p>
-              </div>
-              <div className="text-center">
-                <p className="text-white font-bold text-3xl mb-1">Ethical</p>
-                <p className="text-[10px] uppercase tracking-widest text-white/40">Innovation</p>
-              </div>
-            </div>
-          </motion.div>
+      {/* Vision Statement */}
+      <section id="vision" className="py-20 px-6 border-t border-white/10">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <Globe size={36} className="text-brand-primary mx-auto" />
+          <h2 className="text-3xl font-display font-bold text-white">Vision & Philosophy</h2>
+          <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            "The future of finance isn't just digital—it's inclusive, automated, and intelligent. By uniting strict financial accounting standards with software development, we build systems that scale trust."
+          </p>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 bg-brand-surface/50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <SectionHeading 
-                title="Let's Build the Future" 
-                subtitle="Whether you're looking for a collaborator, a consultant, or just want to talk fintech, I'm always open to new opportunities."
-              />
-              <div className="space-y-8 mt-12">
-                <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 glass rounded-2xl flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-black transition-all duration-300">
-                    <Mail size={24} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/40 uppercase tracking-widest mb-1">Email Me</p>
-                    <p className="text-lg font-medium">iankariri2@gmail.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 glass rounded-2xl flex items-center justify-center text-brand-secondary group-hover:bg-brand-secondary group-hover:text-black transition-all duration-300">
-                    <Linkedin size={24} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/40 uppercase tracking-widest mb-1">LinkedIn</p>
-                    <p className="text-lg font-medium">Ian Kariri</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+      <section id="contact" className="py-20 px-6 border-t border-white/10 bg-brand-surface/50">
+        <div className="max-w-4xl mx-auto space-y-10">
+          <div className="text-center space-y-3">
+            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Connect</span>
+            <h2 className="text-3xl font-display font-bold text-white">Let's Connect</h2>
+            <p className="text-gray-400 text-sm">Open to roles in Fintech, Financial IT Systems, and ERP consulting.</p>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="glass p-8 rounded-3xl"
+          <div className="grid sm:grid-cols-2 gap-6">
+            <a 
+              href="mailto:iankariri2@gmail.com" 
+              className="glass p-6 rounded-2xl border border-white/10 flex items-center gap-4 hover:border-brand-primary/50 transition"
             >
-              <AnimatePresence mode="wait">
-                {formStatus === 'sent' ? (
-                  <motion.div 
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="h-full flex flex-col items-center justify-center text-center py-12"
-                  >
-                    <div className="w-20 h-20 bg-brand-primary/20 rounded-full flex items-center justify-center text-brand-primary mb-6">
-                      <CheckCircle2 size={40} />
-                    </div>
-                    <h3 className="text-2xl font-display font-bold mb-2">Message Prepared!</h3>
-                    <p className="text-white/60 mb-8">Your email client should have opened with the message ready to send. If not, click the button below.</p>
-                    <button 
-                      onClick={() => setFormStatus('idle')}
-                      className="btn-secondary"
-                    >
-                      Send Another Message
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form 
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="space-y-6" 
-                    onSubmit={handleFormSubmit}
-                  >
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-widest text-white/40">Name</label>
-                        <input name="name" required type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors" placeholder="John Doe" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-widest text-white/40">Email</label>
-                        <input name="email" required type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors" placeholder="john@example.com" />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-white/40">Subject</label>
-                      <input name="subject" required type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors" placeholder="Project Inquiry" />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-white/40">Message</label>
-                      <textarea name="message" required rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
-                    </div>
-                    <button 
-                      type="submit" 
-                      disabled={formStatus === 'sending'}
-                      className="btn-primary w-full py-4 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {formStatus === 'sending' ? (
-                        <>Processing...</>
-                      ) : (
-                        <>Send Message <ArrowRight size={18} /></>
-                      )}
-                    </button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
-            </motion.div>
+              <div className="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
+                <Mail size={22} />
+              </div>
+              <div>
+                <span className="text-gray-400 text-xs block">Email Directly</span>
+                <span className="text-white font-bold text-sm">iankariri2@gmail.com</span>
+              </div>
+            </a>
+
+            <a 
+              href="https://linkedin.com/in/ian-kariri" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="glass p-6 rounded-2xl border border-white/10 flex items-center gap-4 hover:border-brand-secondary/50 transition"
+            >
+              <div className="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center text-brand-secondary">
+                <Linkedin size={22} />
+              </div>
+              <div>
+                <span className="text-gray-400 text-xs block">LinkedIn Profile</span>
+                <span className="text-white font-bold text-sm">Ian Kariri</span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-xl font-display font-bold tracking-tighter">
-            FIN<span className="text-brand-primary">TECH</span>.
-          </div>
-          <div className="text-white/40 text-sm">
-            © {new Date().getFullYear()} Ian Kariri. All rights reserved.
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-white/40 hover:text-white transition-colors"><Github size={20} /></a>
-            <a href="https://linkedin.com/in/ian-kariri" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors"><Linkedin size={20} /></a>
-            <a href="mailto:iankariri2@gmail.com" className="text-white/40 hover:text-white transition-colors"><Mail size={20} /></a>
-          </div>
-        </div>
+      <footer className="py-8 border-t border-white/10 text-center text-xs text-gray-500 font-mono">
+        <p>© {new Date().getFullYear()} Ian Kariri. Finance & Information Technology Professional.</p>
       </footer>
     </div>
   );
