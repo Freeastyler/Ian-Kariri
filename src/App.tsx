@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import ianPortraitImg from './assets/images/ian_portrait_new_1786993391688.jpg';
+import ianAuditImg from './assets/images/ian_inventory_audit_1786993408629.jpg';
 import { 
   Briefcase, 
   Code, 
@@ -71,7 +73,7 @@ export default function App() {
       const { GoogleGenAI } = await import("@google/genai");
       const ai = new GoogleGenAI({ apiKey: (process.env as any).API_KEY });
       
-      const imgResponse = await fetch("https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png");
+      const imgResponse = await fetch(ianPortraitImg);
       const blob = await imgResponse.blob();
       const base64Data = await new Promise<string>((resolve) => {
         const reader = new FileReader();
@@ -81,10 +83,10 @@ export default function App() {
 
       let operation = await ai.models.generateVideos({
         model: 'veo-3.1-lite-generate-preview',
-        prompt: 'A professional, subtle animation of a bald-headed man in a white dress shirt, dark tie, and dark vest. He turns slightly toward the camera with a confident, warm smile. Subtle head movement, natural blinking, high-quality cinematic office lighting.',
+        prompt: 'A professional, subtle animation of a young Black Kenyan man with short trimmed hair wearing a black v-neck sweater over a black collared shirt and black tie. He turns slightly toward the camera with a confident, warm smile. Subtle head movement, natural blinking, high-quality cinematic office lighting.',
         image: {
           imageBytes: base64Data,
-          mimeType: 'image/png',
+          mimeType: 'image/jpeg',
         },
         config: {
           numberOfVideos: 1,
@@ -198,53 +200,54 @@ export default function App() {
         </div>
       </section>
 
-      {/* Executive Leadership Showcase Section */}
+      {/* Executive Leadership & Operational Audit Showcase Section */}
       <section id="leadership" className="py-16 px-6 border-t border-white/10 bg-brand-surface/60">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="text-center space-y-2">
-            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Executive & Boardroom Presence</span>
+            <span className="text-brand-primary font-mono text-xs uppercase tracking-wider">Field & Executive Audit Excellence</span>
             <h2 className="text-3xl font-display font-bold text-white">Ian Kariri in Action</h2>
             <p className="text-gray-400 text-sm max-w-xl mx-auto">
-              Directing financial committee deliberations on Financial Reporting, Internal Controls, Risk Management, and Regulatory Compliance.
+              Bridging on-the-ground operational stock audits, ERP inventory reconciliations, and financial control frameworks.
             </p>
           </div>
 
           <div className="glass rounded-2xl overflow-hidden border border-white/10 grid lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 relative group">
               <img 
-                src="https://storage.googleapis.com/static.aistudio.google.com/content/file-1.png" 
-                alt="Ian Kariri in Audit Committee Meeting" 
-                className="w-full h-full object-cover max-h-[420px]"
+                src={ianAuditImg} 
+                alt="Ian Kariri conducting an operational inventory audit" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover max-h-[440px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
                 <span className="text-xs font-mono text-emerald-400 bg-black/60 px-3 py-1 rounded-full border border-emerald-500/30">
-                  Audit Committee Meeting • Financial Governance
+                  Operational Audit • ERP Inventory & Internal Controls
                 </span>
               </div>
             </div>
 
             <div className="lg:col-span-5 p-8 space-y-4">
-              <h3 className="text-2xl font-display font-bold text-white">Governance & Financial Leadership</h3>
+              <h3 className="text-2xl font-display font-bold text-white">Operational Audit & Financial Systems</h3>
               <p className="text-gray-300 text-sm leading-relaxed">
-                Ian Kariri leads financial audit presentations and board deliberations, bringing strategic clarity to complex audit trails, internal control frameworks, and enterprise risk mitigations.
+                Ian Kariri applies practical financial rigor to supply chains, inventory verification, and automated ERP reconciliation—connecting physical asset management directly with ledger integrity.
               </p>
 
               <div className="space-y-2 font-mono text-xs text-gray-300 pt-2 border-t border-white/10">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
-                  <span>Financial Reporting & Statement Quality</span>
+                  <span>Physical Inventory & Stock Auditing</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
-                  <span>Internal Controls & IT Audit Standards</span>
+                  <span>Automated ERP & Ledger Reconciliation</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
-                  <span>Enterprise Risk Management (ERM)</span>
+                  <span>Internal Controls & Process Integrity</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-brand-primary shrink-0" />
-                  <span>Regulatory Compliance & Ethics</span>
+                  <span>Supply Chain Financial Governance</span>
                 </div>
               </div>
             </div>
@@ -268,8 +271,9 @@ export default function App() {
                 />
               ) : (
                 <img 
-                  src="https://storage.googleapis.com/static.aistudio.google.com/content/file-0.png" 
+                  src={ianPortraitImg} 
                   alt="Ian Kariri Portrait" 
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               )}
@@ -486,8 +490,9 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-white/10 text-center text-xs text-gray-500 font-mono">
-        <p>© {new Date().getFullYear()} Ian Kariri. Finance & Information Technology Professional.</p>
+      <footer className="py-8 border-t border-white/10 text-center text-xs text-gray-500 font-mono space-y-1">
+        <p>© {new Date().getFullYear()} SmartSoftware Solutions. All rights reserved.</p>
+        <p className="text-[11px] text-gray-600">Ian Kariri — Finance & Information Technology Professional</p>
       </footer>
     </div>
   );
