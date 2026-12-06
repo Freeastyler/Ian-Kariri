@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import ianPortraitImg from './assets/images/ian_portrait_new_1786993391688.jpg';
-import ianAuditImg from './assets/images/ian_inventory_audit_1786993408629.jpg';
+import ianPortraitImg from './assets/images/kariri_ian.jpg';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -100,7 +99,7 @@ export default function App() {
       let operation = await ai.models.generateVideos({
         model: 'veo-3.1-lite-generate-preview',
         prompt:
-          'A professional, subtle animation of a young Black Kenyan man with short trimmed hair wearing a black v-neck sweater over a black collared shirt and black tie. He turns slightly toward the camera with a confident, warm smile. Subtle head movement, natural blinking, high-quality cinematic office lighting.',
+          'A professional, subtle animation of a young Black Kenyan man with short trimmed hair wearing a light cream v-neck sweater over a white collared shirt and dark tie. He turns slightly toward the camera with a confident, warm smile. Subtle head movement, natural blinking, high-quality cinematic office lighting.',
         image: {
           imageBytes: base64Data,
           mimeType: 'image/jpeg',
@@ -379,8 +378,8 @@ export default function App() {
                 </div>
               ) : (
                 <img
-                  src={ianAuditImg}
-                  alt="Kariri Ian conducting an operational inventory audit"
+                  src={ianPortraitImg}
+                  alt="Kariri Ian portrait"
                   referrerPolicy="no-referrer"
                   onError={() => setAuditImgFailed(true)}
                   className="w-full h-full object-cover max-h-[460px]"
